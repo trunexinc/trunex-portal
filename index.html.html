@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>트루넥스 통합 운영 포털 · TRUNEX Operations Hub</title>
+<style>
+  :root{
+    --bg:#f6f7fb;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --border:#e5e7eb;
+    --shadow:0 4px 16px rgba(15,23,42,0.06);
+    --shadow-lg:0 18px 40px rgba(15,23,42,0.18);
+    --radius:14px;
+    --radius-sm:8px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ── Header ─────────────────────────────── */
+  header{
+    background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#312e81 100%);
+    color:#fff;
+    padding:34px 28px 30px;
+    box-shadow:0 8px 24px rgba(15,23,42,0.18);
+  }
+  .header-inner{max-width:1280px;margin:0 auto;}
+  .brand{
+    display:flex;align-items:center;gap:14px;margin-bottom:6px;
+  }
+  .brand-mark{
+    width:46px;height:46px;border-radius:12px;
+    background:linear-gradient(135deg,#60a5fa,#a78bfa);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:20px;color:#0f172a;
+    box-shadow:0 4px 12px rgba(96,165,250,.3);
+  }
+  .brand-text h1{margin:0;font-size:24px;letter-spacing:-0.4px;font-weight:700}
+  .brand-text p{margin:2px 0 0;font-size:13px;color:#cbd5e1;font-weight:400}
+
+  .header-desc{
+    margin:14px 0 22px;
+    font-size:14.5px;color:#e2e8f0;max-width:760px;
+  }
+  .header-desc strong{color:#fde68a}
+
+  /* 검색 바 */
+  .search-wrap{
+    position:relative;max-width:560px;
+  }
+  .search-wrap input{
+    width:100%;
+    padding:13px 16px 13px 44px;
+    border:none;border-radius:12px;
+    font-size:15px;
+    background:rgba(255,255,255,0.95);
+    color:#1f2937;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    outline:none;
+    transition:transform .15s;
+  }
+  .search-wrap input:focus{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,0.25)}
+  .search-icon{
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    font-size:18px;opacity:.6;
+  }
+  .search-hint{
+    margin-top:8px;font-size:12px;color:#94a3b8;
+  }
+
+  /* ── 카테고리 탭 ───────────────────────────── */
+  nav.tabs{
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    position:sticky;top:0;z-index:50;
+    box-shadow:0 1px 0 rgba(0,0,0,0.02);
+  }
+  .tabs-inner{
+    max-width:1280px;margin:0 auto;
+    padding:0 20px;
+    display:flex;gap:4px;overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .tabs-inner::-webkit-scrollbar{display:none}
+  .tab-btn{
+    border:none;background:transparent;
+    padding:18px 18px 16px;
+    font-size:15px;font-weight:600;color:var(--muted);
+    cursor:pointer;
+    border-bottom:3px solid transparent;
+    transition:color .2s,border-color .2s;
+    display:flex;align-items:center;gap:8px;
+    white-space:nowrap;
+    font-family:inherit;
+  }
+  .tab-btn:hover{color:var(--text)}
+  .tab-btn.active{color:var(--text);border-bottom-color:var(--accent)}
+  .tab-btn .ico{font-size:18px}
+  .tab-btn .cnt{
+    background:#f1f5f9;color:#64748b;
+    font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;
+  }
+  .tab-btn.active .cnt{background:var(--accent);color:#fff}
+
+  /* ── 메인 컨텐츠 ───────────────────────────── */
+  main{max-width:1280px;margin:0 auto;padding:28px 20px 80px}
+
+  .cat-header{
+    display:flex;align-items:center;gap:14px;margin-bottom:20px;
+  }
+  .cat-header .cat-ico{
+    width:54px;height:54px;border-radius:14px;
+    background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+  }
+  .cat-header h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-0.3px}
+  .cat-header p{margin:2px 0 0;color:var(--muted);font-size:14px}
+
+  .group{margin-bottom:28px}
+  .group-title{
+    display:flex;align-items:center;gap:10px;
+    margin:0 0 12px;
+    font-size:14px;font-weight:700;color:#475569;
+    text-transform:none;letter-spacing:-0.1px;
+  }
+  .group-title::before{
+    content:"";width:4px;height:18px;border-radius:2px;background:var(--accent);
+  }
+  .group-title .gcount{
+    font-size:11px;color:var(--muted);font-weight:600;
+    background:#f1f5f9;padding:2px 8px;border-radius:99px;
+  }
+
+  /* 카드 그리드 */
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
+    gap:12px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:15px 16px;
+    cursor:pointer;
+    transition:transform .15s,box-shadow .15s,border-color .15s;
+    position:relative;
+    display:flex;flex-direction:column;gap:6px;
+    text-decoration:none;color:inherit;
+    min-height:88px;
+  }
+  .card:hover{
+    transform:translateY(-2px);
+    box-shadow:var(--shadow);
+    border-color:var(--accent);
+  }
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .card-name{
+    font-weight:700;font-size:14.5px;letter-spacing:-0.2px;
+    line-height:1.35;
+  }
+  .card-badge{
+    flex-shrink:0;
+    font-size:10.5px;font-weight:700;
+    padding:2px 7px;border-radius:99px;
+    background:#eff6ff;color:#1d4ed8;
+    border:1px solid #dbeafe;
+    white-space:nowrap;
+  }
+  .card-badge.card-only{background:#fef3c7;color:#92400e;border-color:#fde68a}
+  .card-desc{
+    font-size:12.5px;color:var(--muted);
+    line-height:1.45;
+    display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .card-note{
+    font-size:11.5px;color:#9ca3af;
+    margin-top:auto;
+    padding-top:6px;
+    border-top:1px dashed #f1f5f9;
+    display:-webkit-box;
+    -webkit-line-clamp:1;-webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+
+  .no-result{
+    text-align:center;padding:60px 20px;color:var(--muted);
+  }
+  .no-result .big{font-size:48px;margin-bottom:8px}
+
+  /* ── 명함 팝업 (Modal) ───────────────────── */
+  .modal-bg{
+    position:fixed;inset:0;
+    background:rgba(15,23,42,0.55);
+    backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;
+    z-index:200;
+    opacity:0;pointer-events:none;
+    transition:opacity .2s;
+    padding:20px;
+  }
+  .modal-bg.open{opacity:1;pointer-events:auto}
+  .business-card{
+    background:#fff;
+    width:100%;max-width:440px;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:var(--shadow-lg);
+    transform:scale(.95);
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+    position:relative;
+  }
+  .modal-bg.open .business-card{transform:scale(1)}
+  .card-stripe{
+    height:90px;
+    background:linear-gradient(135deg,var(--accent),color-mix(in srgb, var(--accent) 60%, #000));
+    position:relative;
+  }
+  .card-stripe::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 80% 30%, rgba(255,255,255,0.18), transparent 50%),
+      radial-gradient(circle at 20% 80%, rgba(255,255,255,0.10), transparent 50%);
+  }
+  .card-emoji-big{
+    position:absolute;top:24px;left:24px;font-size:38px;
+    filter:drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+  }
+  .card-close{
+    position:absolute;top:14px;right:14px;
+    width:32px;height:32px;border-radius:50%;
+    background:rgba(255,255,255,0.22);color:#fff;border:none;
+    font-size:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s;
+  }
+  .card-close:hover{background:rgba(255,255,255,0.4)}
+  .card-body{padding:22px 26px 26px}
+  .card-cat{
+    display:inline-block;
+    font-size:11px;font-weight:700;
+    padding:3px 9px;border-radius:99px;
+    background:#f1f5f9;color:#475569;
+    margin-bottom:8px;
+  }
+  .card-title{
+    font-size:21px;font-weight:800;letter-spacing:-0.4px;
+    margin:0 0 4px;color:#0f172a;
+  }
+  .card-subtitle{
+    color:var(--muted);font-size:13.5px;margin:0 0 18px;
+  }
+  .card-row{
+    display:flex;gap:14px;padding:11px 0;
+    border-top:1px solid #f1f5f9;
+    font-size:13.5px;
+    align-items:flex-start;
+  }
+  .card-row:first-of-type{border-top:none}
+  .card-row .label{
+    width:60px;flex-shrink:0;color:var(--muted);font-weight:600;
+    font-size:12px;padding-top:1px;
+  }
+  .card-row .value{flex:1;word-break:break-all;color:#1f2937}
+  .card-row .value a{color:#2563eb;text-decoration:none}
+  .card-row .value a:hover{text-decoration:underline}
+  .card-row.note .value{
+    background:#fffbeb;border-left:3px solid #f59e0b;
+    padding:8px 10px;border-radius:6px;
+    font-size:12.5px;color:#78350f;
+    white-space:pre-wrap;
+  }
+  .card-actions{
+    display:flex;gap:8px;margin-top:18px;
+  }
+  .card-btn{
+    flex:1;padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:#fff;color:#1f2937;
+    font-weight:600;font-size:13px;
+    cursor:pointer;text-decoration:none;
+    text-align:center;
+    transition:background .15s,border-color .15s;
+    font-family:inherit;
+  }
+  .card-btn:hover{background:#f8fafc;border-color:var(--accent)}
+  .card-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .card-btn.primary:hover{filter:brightness(1.05)}
+
+  /* 풋터 */
+  footer{
+    text-align:center;color:var(--muted);font-size:12px;
+    padding:30px 20px;
+  }
+  footer .logo{font-weight:700;color:#475569}
+
+  /* 반응형 */
+  @media (max-width:640px){
+    header{padding:24px 18px}
+    main{padding:20px 14px 60px}
+    .brand-text h1{font-size:20px}
+    .card-grid{grid-template-columns:1fr 1fr;gap:10px}
+    .card{padding:13px 14px;min-height:78px}
+    .card-name{font-size:13.5px}
+    .tab-btn{padding:14px 12px;font-size:13.5px}
+    .tab-btn .ico{font-size:16px}
+  }
+  @media (max-width:400px){
+    .card-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <div class="brand-text">
+        <h1>트루넥스 통합 운영 포털</h1>
+        <p>TRUNEX Operations Hub · 신입사원 온보딩 가이드</p>
+      </div>
+    </div>
+    <p class="header-desc">
+      세일즈 · 마케팅 · 물류 · 배송 · 부자재구매 · 기타 — 업무에 필요한 <strong>모든 사이트와 거래처 명함</strong>을 한 곳에서 확인하세요.
+      카드를 클릭하면 사이트가 새 창에서 열리거나, URL이 없는 거래처는 <strong>명함 팝업</strong>으로 연락처가 표시됩니다.
+    </p>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" type="text" placeholder="이름·담당자·이메일·전화번호로 검색 (예: 한진택배, 박문기, 010-…)">
+    </div>
+    <div class="search-hint">💡 Tip: 검색은 현재 보고 있는 카테고리 안에서만 작동합니다. 전체에서 찾으려면 카테고리를 바꾸거나 「전체」 보기를 선택하세요.</div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner" id="tabs"></div>
+</nav>
+
+<main id="main"></main>
+
+<!-- 명함 팝업 -->
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="business-card" id="bizCard">
+    <div class="card-stripe" id="cardStripe">
+      <div class="card-emoji-big" id="cardEmojiBig"></div>
+      <button class="card-close" onclick="closeModal()" aria-label="닫기">✕</button>
+    </div>
+    <div class="card-body" id="cardBody"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="logo">TRUNEX · 트루넥스 주식회사</div>
+  <div>본 페이지는 사내 운영 가이드 목적으로 제작되었습니다. 계정·비밀번호 등 민감 정보는 별도 공유됩니다.</div>
+</footer>
+
+<script>
+// ============================================================
+// 트루넥스 통합 운영 포털 - 데이터 정의
+// 카테고리: sales(세일즈) / marketing(마케팅) / logistics(물류)
+//           shipping(배송) / supplies(부자재구매) / etc(기타)
+// 항목 구조:
+//   { name, url, desc, account, contact, phone, email, note, badge }
+// url 이 있으면 → 새 창 이동, 없으면 → 명함 팝업
+// ============================================================
+
+const DATA = {
+  sales: {
+    title: "세일즈",
+    subtitle: "판매 쇼핑몰 · 자사몰 · 결제/PG · 정산 채널",
+    icon: "🛒",
+    color: "#2563eb",
+    groups: [
+      {
+        groupName: "오픈마켓 · 종합몰",
+        items: [
+          { name: "쿠팡 WING", url: "https://wing.coupang.com/login", desc: "쿠팡 셀러 어드민", note: "정산: 주(금) / 정산 후 +20일 지급" },
+          { name: "쿠팡 Supplier Hub (로켓배송)", url: "https://supplier.coupang.com/login", desc: "로켓배송 발주서 관리", note: "발주 +1~2일 계산서 발행, 발행 +2개월 지급" },
+          { name: "네이버 스마트스토어", url: "https://sell.smartstore.naver.com/", desc: "네이버 스토어팜 셀러센터" },
+          { name: "11번가", url: "https://soffice.11st.co.kr/jsp/auth/loginNotice.jsp", desc: "11번가 셀러오피스" },
+          { name: "G마켓 판매자", url: "https://signin.esmplus.com/login", desc: "상호명: 트루넥스주식회사 / 이메일 trunex@trunex.co.kr" },
+          { name: "ESM PLUS (G마켓 / 옥션)", url: "https://www.esmplus.com/Home/Home", desc: "G마켓 · 옥션 통합 상품등록" },
+          { name: "옥션 판매자센터", desc: "핸드폰 인증 시 트루넥스 주식회사 / 010-9573-4022", note: "인사팀 권한" },
+          { name: "티몬", url: "https://spc-www.tmon.co.kr/", desc: "오픈마켓 계정" },
+          { name: "위메프", url: "https://wpartner.wemakeprice.com/login", desc: "특가딜 주력 계정" },
+          { name: "롯데온", url: "https://store.lotteon.com/cm/main/login_SO.wsp", desc: "메인/서브 아이디 운영" },
+          { name: "AK몰", url: "http://splace.akmall.com/", desc: "AK몰 셀러플레이스" },
+          { name: "SK스토아", url: "https://scm.skstoa.com/", desc: "SK스토아 SCM" },
+          { name: "올웨이즈", url: "https://alwayzseller.ilevit.com/", desc: "올웨이즈 셀러" },
+          { name: "토스셀러 어드민", url: "https://shopping-seller.toss.im/", desc: "토글 수집용 서브: yunha47@trunex.co.kr" },
+          { name: "카카오 톡딜", url: "https://store-sell.kakao.com/", desc: "카카오 톡딜 셀러" },
+          { name: "카카오비즈니스", url: "https://business.kakao.com/info/", desc: "카카오 비즈니스 관리" },
+          { name: "다음쇼핑", desc: "다음쇼핑 셀러", note: "별도 URL 없음 - 담당자 문의" },
+          { name: "셀럽션", url: "https://supplybo.celebtion.com/Good/SupplyGoodList", desc: "셀럽션 셀러" },
+          { name: "큐텐 (Qoo10 JP)", url: "https://qsm.qoo10.jp/gmkt.inc.gsm.web/index.aspx", desc: "큐텐 일본 셀러" },
+        ]
+      },
+      {
+        groupName: "패션 · 뷰티 전문몰",
+        items: [
+          { name: "올리브영", url: "https://oypartner.cj.net/CJOYP/prvsuser/prvsauthority/login.fo", desc: "올리브영 파트너센터" },
+          { name: "화해 광고주센터", url: "https://mkt.hwahae.co.kr/partner/ad-dashboard/list", desc: "화해 광고주" },
+          { name: "화해 쇼핑", url: "https://store.hwahaemall.com/login", desc: "화해 쇼핑몰 셀러" },
+          { name: "글로우픽", url: "https://www.glowpick.com/", desc: "글로우픽", note: "로그인 불일치 이슈" },
+          { name: "잼페이스", url: "https://partner.e-ncp.com/", desc: "잼페이스 파트너" },
+          { name: "무신사 (29cm 포함)", url: "https://partner.musinsa.com/", desc: "무신사 파트너" },
+          { name: "29cm", url: "https://partner.29cm.co.kr/login", desc: "29cm 파트너" },
+          { name: "에이블리", url: "https://my.a-bly.com/login", desc: "에이블리 셀러" },
+          { name: "카카오스타일 / 지그재그", url: "https://partners.kakaostyle.com/", desc: "지그재그 파트너" },
+          { name: "헤메코랩", url: "https://seller.hemekolab.com/home", desc: "헤메코랩 셀러" },
+        ]
+      },
+      {
+        groupName: "특가 · 핸드메이드 · 크라우드펀딩",
+        items: [
+          { name: "아이디어스", url: "https://artist.idus.com/me/summary", desc: "아이디어스 작가", note: "가결산 1·5일 / 입금 15일" },
+          { name: "제이슨딜", url: "https://www.jasondeal.kr/", desc: "제이슨딜" },
+          { name: "와디즈", url: "https://www.wadiz.kr/web/main", desc: "와디즈 펀딩" },
+          { name: "캐시딜", url: "https://partner.shopby.co.kr/", desc: "캐시딜 (Shopby 기반)" },
+          { name: "떠리몰", url: "https://partner.shopby.co.kr/", desc: "떠리몰 (Shopby 기반)" },
+          { name: "기프트비즈 (기프티쇼)", url: "https://biz.giftishow.com/joinfinish", desc: "기프트비즈" },
+          { name: "멸치쇼핑", url: "https://scm.smelchi.com/member/seller", desc: "멸치쇼핑 셀러" },
+          { name: "팔도 지인마켓", url: "https://ginmarket.co.kr/goods/view?no=433", desc: "팔도 지인마켓" },
+          { name: "더캠프몰", url: "https://eclogin.cafe24.com/Shop/", desc: "더캠프몰 (카페24 기반)" },
+          { name: "이랜드몰", url: "https://po.elandbo.co.kr", desc: "이랜드몰 파트너" },
+          { name: "현대 비클린 온라인몰", url: "https://partners.ehyundai.com/nx-web/", desc: "현대 비클린 파트너" },
+          { name: "현대 비클린 주문수집", url: "https://partners.thehyundai.com/", desc: "현대 비클린 주문" },
+          { name: "현대 비클린 TAS 시스템", url: "http://tas.thehyundai.com/", desc: "브랜드코드 A020841", note: "시스템 사용 중지됨" },
+          { name: "현대 비클린 재고등록 ePMA", url: "https://www.epmass.com/FrontLogin/index.aspx", desc: "ePMA 회사ID hdbc" },
+          { name: "스룩페이", url: "https://srookpay.com/", desc: "스룩페이" },
+        ]
+      },
+      {
+        groupName: "해외 / 글로벌 셀러",
+        items: [
+          { name: "아마존 셀러센트럴", url: "https://sellercentral.amazon.com/", desc: "Amazon Seller Central" },
+          { name: "쇼피 (Shopee)", desc: "쇼피 셀러", note: "URL 미등록 - 담당자 확인" },
+          { name: "buyKOREA", url: "https://buykorea.org/mypage/ec/mys/main.do", desc: "KOTRA 운영 B2B 수출 플랫폼" },
+        ]
+      },
+      {
+        groupName: "자사몰 · 도메인 · 호스팅",
+        items: [
+          { name: "카페24 (대표 아이디)", url: "https://eclogin.cafe24.com/Shop/", desc: "카페24 대표 계정", note: "인증 업무폰 + 트루넥스 메일" },
+          { name: "카페24 자사몰", url: "https://eclogin.cafe24.com/Shop/", desc: "자사몰 운영" },
+          { name: "카페24 트루넥스 홈페이지", url: "https://hosting.cafe24.com/?controller=myservice_hosting_main", desc: "도메인 만료일 2027.02.14", note: "FTP 비번: qwasd!2025" },
+          { name: "카페24 트루넥스 홈페이지 관리자", url: "https://trunex1.mycafe24.com/wp-admin", desc: "WP 관리자" },
+          { name: "카페24 도메인 (자사 관리)", url: "http://hbnine1.cafe24.com/admin/main/main.php", desc: "hbnine1.cafe24.com 관리" },
+          { name: "가비아", url: "https://accounts.gabia.com/", desc: "도메인 관리" },
+          { name: "호스팅케이알 (메가존)", url: "https://www.hosting.kr/", desc: "퓨리피아 도메인 (puripia.co.kr / puripia.kr)", note: "puripia.com 도메인 예약 (2026.03.06 이후 확인)" },
+          { name: "토글 (Togle)", url: "https://www.togle.io/app/configuration/", desc: "운송장 출력 / 주문 수집" },
+          { name: "채널톡", url: "https://desk.channel.io/", desc: "자사 고객센터" },
+          { name: "식스샵 - 쇼핑몰 관리자", url: "https://www.sixshop.com/dashboard/statistics", desc: "식스샵 관리자 페이지" },
+        ]
+      },
+      {
+        groupName: "결제 · PG · 정산",
+        items: [
+          { name: "토스페이먼츠", url: "https://pgweb.tosspayments.com/", desc: "토스페이먼츠 관리자", note: "2차 인증 문자 / 정산일 +1일 후 / +2일 입금" },
+          { name: "토스페이", url: "https://tosspay.toss.im/partners/notice/list", desc: "토스페이 파트너" },
+          { name: "이지페이", url: "https://office.easypay.co.kr/", desc: "이지페이" },
+          { name: "기업제로페이", url: "https://www.bizzeropay.com/main_0001_01_bzpay.act", desc: "기업제로페이" },
+          { name: "네이버페이센터 (식스샵)", url: "https://center.shopping.naver.com/", desc: "네이버페이 정산", note: "구매확정(기본 1주) +1일 정산완료=입금일" },
+          { name: "페이액션 (자사몰 자동매칭)", url: "https://payaction.app/", desc: "자사몰 결제 자동매칭" },
+          { name: "페이오니아 (Payoneer)", desc: "해외 정산", note: "복구코드: YOPXO1NM" },
+          { name: "핑퐁글로벌", url: "https://kr.pingpongx.com/", desc: "아마존 판매대금 입금계좌", note: "PIN: 893860" },
+        ]
+      },
+    ]
+  },
+
+  marketing: {
+    title: "마케팅",
+    subtitle: "광고 · 디자인 소스 · SNS · 인플루언서 · 대행사",
+    icon: "📣",
+    color: "#db2777",
+    groups: [
+      {
+        groupName: "광고 플랫폼 · 광고센터",
+        items: [
+          { name: "네이버 광고센터", url: "https://searchad.naver.com/my-screen", desc: "네이버 검색광고" },
+          { name: "네이버 쇼핑파트너센터", url: "https://adcenter.shopping.naver.com/", desc: "쇼핑 광고", note: "원스탑프로비 광고용 계정" },
+          { name: "구글 비즈니스", desc: "Google 비즈니스 / 광고 계정", note: "ID: trunex" },
+          { name: "토스애즈", desc: "Toss Ads 광고센터", note: "trunnex@trunex.co.kr" },
+          { name: "틱톡 비즈니스 (광고센터)", url: "https://ads.tiktok.com/business/ko", desc: "TikTok For Business", note: "법인폰 로그인 / 국내광고" },
+          { name: "카카오비즈니스", url: "https://business.kakao.com/info/", desc: "카카오 광고/비즈니스" },
+          { name: "모비온 사이트", desc: "모비온 광고", note: "URL 미등록 - 담당자 확인" },
+        ]
+      },
+      {
+        groupName: "리뷰 · 체험단 · 인플루언서",
+        items: [
+          { name: "레뷰 (Revu)", url: "https://report.revu.net/auth/login", desc: "체험단 리포트" },
+          { name: "리뷰플레이스", desc: "리뷰플레이스 (ID: trunex)" },
+          { name: "글로브 (Glovv)", url: "https://brand.glovv.co.kr/campaigns", desc: "인플루언서 캠페인" },
+          { name: "크몽 (Kmong)", url: "https://kmong.com/", desc: "프리랜서 마켓" },
+          { name: "인포크링크 (Inpock)", url: "https://link.inpock.co.kr/admin", desc: "링크인바이오", note: "puripia__official" },
+        ]
+      },
+      {
+        groupName: "SNS · 자사 채널",
+        items: [
+          { name: "인스타그램 (퓨리피아 공식)", url: "https://www.instagram.com/puripia__official/", desc: "puripia__official", note: "기존 regenin__ 계정 변경" },
+          { name: "인스타그램 (퓨리피아 .co.kr)", url: "https://www.instagram.com/puripia.co.kr/", desc: "puripia.co.kr", note: "기존 puripia_official → 23.8.18 삭제 예정" },
+          { name: "인스타그램 (퓨리피아 마인드)", url: "https://www.instagram.com/puripia_mind/", desc: "puripia_mind" },
+          { name: "인스타그램 (글로벌)", url: "https://www.instagram.com/puripia_global/", desc: "puripia_global", note: "글로벌 계정" },
+          { name: "인스타그램 (일본 계정)", url: "https://www.instagram.com/puripia_jp/", desc: "puripia_jp" },
+          { name: "페이스북", url: "https://www.facebook.com/", desc: "trunex@naver.com" },
+          { name: "유튜브 (Google)", url: "https://www.youtube.com/", desc: "silverpyo@trunex.co.kr" },
+        ]
+      },
+      {
+        groupName: "디자인 소스 · 폰트 · 이미지",
+        items: [
+          { name: "어도비 (Adobe Creative Cloud)", url: "https://creativecloud.adobe.com/apps/all/desktop", desc: "포토샵 · 일러스트", note: "trunex@trunex.co.kr" },
+          { name: "셔터스톡 (Shutterstock)", url: "https://www.shutterstock.com/ko/business", desc: "이미지 라이선스", note: "pse_4022@trunex.co.kr" },
+          { name: "클립아트코리아", url: "https://www.clipartkorea.co.kr/service/license_info", desc: "클립아트", note: "ID: trunex" },
+          { name: "산돌구름", url: "https://www.sandollcloud.com/", desc: "폰트 라이선스" },
+          { name: "성원애드피아", url: "https://www.swadpia.co.kr/", desc: "인쇄 / 광고물" },
+          { name: "위스킨", url: "http://weskins.co.kr/", desc: "이미지/디자인 소스" },
+          { name: "나노바나나", url: "https://www.nanobanana-pro.ai/ko", desc: "AI 이미지 생성", note: "truenx.inc@gmail.com" },
+        ]
+      },
+      {
+        groupName: "마케팅 대행사 · 파트너",
+        items: [
+          { name: "Supreme Select", email: "jasonkim@thesupremeselect.com", contact: "김해 대표", phone: "카톡 연락", note: "아마존 대행(US)" },
+          { name: "Supreme Select (Irene Hong)", email: "irenehong@thesupremeselect.com", contact: "Irene Hong" },
+          { name: "망고스틴그룹", contact: "한상필 대표", phone: "010-3182-3879", note: "카톡 연락" },
+          { name: "다른생각", contact: "조하림 본부장", phone: "010-6670-8610", email: "dw109@d-idea.co.kr" },
+          { name: "선데이미디어", contact: "이준영 PD", phone: "010-7211-3852", email: "ljy_proposal@naver.com", note: "PPL" },
+          { name: "프로그레스미디어", contact: "주현창 본부장", phone: "010-5678-8785", email: "joohcgood@naver.com" },
+          { name: "원스탑프로비", contact: "이종섭 과장", phone: "010-8142-6829", note: "네이버 키워드 · 검색광고" },
+          { name: "티블 (체험단)", phone: "02-833-5980", note: "체험단 광고" },
+          { name: "티블 체험단", phone: "02-1833-5980", note: "제품 사용 체험단 - 블로그 광고용" },
+          { name: "컴홈스튜디오", contact: "고문수 실장", phone: "010-7399-6620", email: "comeonst@naver.com", note: "사진 촬영 + 편집 스튜디오" },
+          { name: "선샤인", contact: "권기정", phone: "070-7155-1979", email: "gijung23@nate.com", note: "웹 홈페이지 제작" },
+          { name: "문자온", url: "https://www.munjaon.co.kr/", desc: "문자/알림톡 발송" },
+        ]
+      },
+    ]
+  },
+
+  logistics: {
+    title: "물류",
+    subtitle: "택배사 · 풀필먼트 · 창고 · 재고관리 시스템",
+    icon: "🚚",
+    color: "#0891b2",
+    groups: [
+      {
+        groupName: "택배 · 운송",
+        items: [
+          { name: "한진택배", url: "https://focus.hanjin.com/login", desc: "한진택배 FOCUS", note: "본인확인용 이메일 tax@trunex.co.kr" },
+          { name: "롯데택배 (픽업)", contact: "박영진 기사", phone: "010-6449-1306", note: "택배 픽업 및 송장설치" },
+          { name: "토글 (운송장 출력)", url: "https://www.togle.io/app/configuration/", desc: "운송장 출력 프로그램" },
+        ]
+      },
+      {
+        groupName: "풀필먼트 · 3PL · 창고",
+        items: [
+          { name: "품고 파트너", url: "https://seller.poomgo.com/", desc: "품고 풀필먼트" },
+          { name: "품고 음성1센터", phone: "010-3900-7864", note: "충북 음성군 감곡면 상우길 103-24 1층 / 8번도크" },
+          { name: "SHIPNERGY (큐텐 르무어)", phone: "043-269-2060", note: "인천 서구 북항로120번길 55 청라로지스틱스센터 7층 21호" },
+          { name: "㈜브이씨24글로벌", contact: "Nguyen Hung 대표", phone: "010-5691-1293", email: "vanchuyen24hhanviet@gmail.com", note: "베트남 물류 / 카톡 소통" },
+        ]
+      },
+      {
+        groupName: "재고관리 · 운영 시스템",
+        items: [
+          { name: "박스히어로 (BoxHero)", url: "https://web.boxhero-app.com/team/131919/", desc: "재고관리 시스템" },
+          { name: "구글 - 재고관리 시트", desc: "구글 스프레드시트 재고 관리", note: "별도 링크 - 담당자 문의" },
+          { name: "티피링크 Omda Controller", url: "http://192.168.0.1", desc: "인터넷 연결 공유기 관리자" },
+        ]
+      },
+    ]
+  },
+
+  shipping: {
+    title: "배송",
+    subtitle: "샘플 출고 · 마케팅 발송 · 불량건 출고 주소록",
+    icon: "📦",
+    color: "#16a34a",
+    groups: [
+      {
+        groupName: "샘플 · 출고 주소록",
+        items: [
+          { name: "노디너리 (동탄 본사)", contact: "백문기 대표", phone: "010-5317-8222", note: "경기 화성시 동탄구 동탄첨단산업1로 27 금강IX타워 B동 1520호 ｜ 출고이력: 5월 더마이브 크림 샘플" },
+          { name: "노디너리 (천안 공장)", phone: "070-4150-2012", note: "충남 천안시 서북구 성거읍 성거산단2로 81" },
+          { name: "올인크루 (김서영 이사)", contact: "김서영 이사", phone: "010-9405-7904", note: "서울 영등포구 영신로 166 영등포 반도아이비밸리 301호 ｜ 출고이력: 르무어 용기 샘플 전달" },
+          { name: "올인크루 (강재창 대표)", contact: "강재창 대표", phone: "010-8793-7358", note: "서울 영등포구 영신로 166 영등포 반도아이비밸리 3층 301호 ｜ 출고이력: 르무어 파손제품 전달" },
+          { name: "HLK 클리니컬센터 남원지점", contact: "김형묵 센터장", phone: "010-6309-8888", note: "전북 남원시 시묘길 24-21 2층 (노암동, 남원바이오테스팅센터) ｜ 출고이력: 4월 퓨리피아 샘플키트 300개" },
+          { name: "SHIPNERGY (큐텐 르무어)", phone: "043-269-2060", note: "인천 서구 북항로120번길 55 청라로지스틱스센터 7층 21호 ｜ 르무어 큐텐 주문 건 출고" },
+          { name: "품고 음성1센터", phone: "010-3900-7864", note: "충북 음성군 감곡면 상우길 103-24 1층 8번도크 ｜ 품고 지정 창고" },
+        ]
+      },
+    ]
+  },
+
+  supplies: {
+    title: "부자재구매",
+    subtitle: "용기 · 단상자 · 라벨 · 원단 · 박스 · 인쇄",
+    icon: "🧴",
+    color: "#ea580c",
+    groups: [
+      {
+        groupName: "박스 · 포장재 · 인쇄 사이트",
+        items: [
+          { name: "박스몰", url: "https://www.boxmall.net/", desc: "박스 구매" },
+          { name: "XNC MALL", url: "https://www.xncmall.co.kr/", desc: "포장재" },
+          { name: "박스포유", url: "https://www.box4u.co.kr/", desc: "박스 전문" },
+          { name: "지오테이프", url: "https://ziotape.com/index.html", desc: "테이프 · 포장재" },
+          { name: "프리몰드닷넷", url: "https://www.freemold.net/", desc: "용기업체" },
+          { name: "누리플라스틱", url: "https://www.nuriplastic.com/shop/main/index.php", desc: "플라스틱 용기" },
+          { name: "럭스팩 (Luxepack Korea)", url: "http://www.luxepackkorea.com/", desc: "각종 플라스틱 용기 / 샘플용기 구매", email: "luxe1365@naver.com" },
+          { name: "아쿠아 플라스틱", url: "https://aquaplastic.co.kr/", desc: "샘플 용기 구매" },
+          { name: "디티피아 (DTPIA)", url: "https://dtpia.co.kr/Member/Login/Dtpia.aspx", desc: "인쇄 사이트" },
+          { name: "오프린트미 (소량제작)", url: "https://www.ohprint.me/", desc: "소량제작 인쇄물" },
+          { name: "네스프레소", url: "https://www.nespresso.com/kr/ko/welcomeOffer", desc: "캡슐커피 (사무용)" },
+        ]
+      },
+      {
+        groupName: "용기 업체 (튜브 · 펌프 · 에어리스 등)",
+        items: [
+          { name: "㈜서연피앤씨", contact: "최윤수 과장", phone: "010-5517-9142", email: "sales@seoyeonpnc.co.kr", note: "펌프용기 · 메타바이옴 바운스 크림" },
+          { name: "글로벌세진", contact: "김현태 부장", phone: "010-7756-301", email: "jin_c@hanmail.net", note: "패드용기 및 브로우 · 토너패드 용기" },
+          { name: "㈜에이텍", contact: "윤희준 실장", phone: "010-9949-6907", email: "alexhjyoon@aekyung.kr", note: "튜브 · 브로우 / 메타바이옴 에센스 토너" },
+          { name: "㈜튜브팩", contact: "유승범 대리", phone: "010-9300-5806", email: "seungzzang1234@naver.com", note: "튜브" },
+          { name: "㈜에이치티", contact: "오명환", phone: "010-6348-3702", email: "animabety@hanmail.net", note: "튜브" },
+          { name: "㈜케이팩", contact: "이종환 대표", phone: "010-4032-6099", email: "kpack88@naver.com", note: "PE 튜브" },
+          { name: "㈜창신", contact: "김희연 사원", phone: "070-4941-1911", email: "changshin@cstns.com", note: "각종 플라스틱 용기 · 보타닉 앰플" },
+          { name: "㈜이노", contact: "조명곤 과장", phone: "010-8528-7988", email: "inno@inno.pe.kr", note: "각종 플라스틱 용기 · 르무어 버블토너" },
+          { name: "에이팩", contact: "하종수 부장", phone: "010-9047-9963", email: "number27@daum.net", note: "튜브" },
+          { name: "연우", contact: "전민성", phone: "010-8901-6878", email: "minjahero@yonwookorea.com", note: "각종 플라스틱 용기" },
+          { name: "프리팩", contact: "안우정 대표", phone: "010-6225-5739", email: "dm1215@hanmail.net", note: "각종 플라스틱 용기" },
+          { name: "칼라티스", phone: "070-8778-4408", email: "sub5132@naver.com", note: "튜브" },
+          { name: "클리어", phone: "031-364-8878", email: "clear1577@naver.com", note: "튜브" },
+          { name: "피티씨", phone: "031-944-8362", email: "spd92@naver.com", note: "튜브" },
+          { name: "서울튜브텍", phone: "031-878-1745", email: "cspack1745@gmail.com", note: "튜브" },
+          { name: "펌텍코리아", phone: "032-683-4084", email: "marketing@pumtech.com", note: "용기" },
+          { name: "부국티엔씨", phone: "031-321-4171", email: "sar78@bookuktnc.com", note: "튜브" },
+          { name: "민진", phone: "031-211-0192", email: "slaes1@minjinc.com", note: "용기 (비쌈)" },
+          { name: "주식회사 성수", phone: "031-355-5631", email: "petsale@naver.com", note: "용기" },
+          { name: "에스씨하이테크", phone: "032-677-4870", email: "ysc9781@naver.com", note: "용기" },
+          { name: "대경피엔씨", phone: "031-257-8261", email: "dae-kyung@hanmail.net", note: "용기" },
+          { name: "두코", phone: "032-543-9966", email: "ozury@dooco.co.kr", note: "용기 (비쌈)" },
+          { name: "국일", phone: "031-352-1388", email: "ampackco@hanmail.net", note: "용기 (초자, 헤비블로우)" },
+          { name: "참하이테크", phone: "032-247-7700", email: "chamhitec@naver.com", note: "용기" },
+          { name: "태가피엔씨", contact: "이상현 과장", phone: "010-3744-0031", email: "lsh@taega.com", note: "용기" },
+          { name: "미소코스팜", phone: "032-684-7610", email: "miso130816@naver.com", note: "용기" },
+          { name: "오렌지팩", phone: "070-4888-2904", email: "orange_pack@naver.com", note: "용기" },
+          { name: "탭코리아", phone: "031-495-2334", email: "sales@tapkorea.net", note: "에어리스 위주 (비쌈)" },
+          { name: "참프라텍", phone: "031-315-9182", email: "champlatech5183@naver.com", note: "용기 (대형 많음)" },
+          { name: "플러벤스", phone: "02-2646-8444", email: "pulsec@naver.com", note: "특이 어플리케이터 용기" },
+          { name: "GLP코리아", phone: "031-227-7970", email: "glp777@naver.com", note: "용기" },
+          { name: "거원", phone: "031-354-9196", email: "keowon7@naver.com", note: "용기" },
+          { name: "삼화플라스틱", phone: "031-428-0100", email: "tomhan@mazel.co.kr", note: "용기" },
+          { name: "신양산업", phone: "031-227-2093", email: "shinyang2093@daum.net", note: "용기 (비쌈)" },
+          { name: "미도켐", phone: "031-353-2753", email: "midochem@nate.com", note: "용기" },
+          { name: "벨루스", phone: "031-227-5464", email: "bellus3269@naver.com", note: "용기" },
+          { name: "EZP", phone: "010-9450-8274", email: "ezp0501@ezpshop.co.kr", note: "용기 업체" },
+          { name: "서진", contact: "최훈묵 과장", phone: "010-8248-1488", note: "용기 업체" },
+        ]
+      },
+      {
+        groupName: "파우치 · 마스크팩 · 원단",
+        items: [
+          { name: "바른사람들", contact: "이희주 대표", phone: "010-3740-6631", email: "dlgmlwn74@naver.com", note: "파우치" },
+          { name: "피앤씨랩스", contact: "이주행 이사", phone: "010-5586-6859", email: "juhaeng.lee@pnclabs.co.kr", note: "파우치 · 패드 · 마스크팩 원단 / 메타바이옴 토너패드 샘플" },
+          { name: "바디야씨앤디랩", contact: "이혁 대표", phone: "010-3664-8419", email: "bodyya@naver.com", note: "파우치 / 선크림·바운스크림 샘플" },
+          { name: "중앙플라텍", phone: "031-663-7922", email: "lhj@japlatec.com", note: "파우치" },
+          { name: "비엔에프", contact: "최신혜 과장", phone: "010-5635-4160", email: "choisinhye@bnfkorea.kr", note: "패드 · 마스크팩 원단" },
+          { name: "텍스마스타", contact: "이신행 대리", phone: "010-6225-1754", email: "shin.lee@texmaster.co.kr", note: "패드 · 마스크팩 원단 / 하이드라 토너패드" },
+        ]
+      },
+      {
+        groupName: "단상자 · 라벨 · 인쇄 업체",
+        items: [
+          { name: "태성피엔아이 (정박스)", contact: "정준희 대표", phone: "010-8698-0201", email: "jeong_box@naver.com", note: "단상자" },
+          { name: "원패키지", phone: "010-7770-4688", note: "단상자 · 카톡 연락 / 올인크루 섭외 업체" },
+          { name: "로얄씨앤피", contact: "김종택 실장", phone: "010-5640-1011", email: "royal1274@naver.com", note: "단상자" },
+          { name: "오크프린팅", contact: "유수영 실장", phone: "010-8729-0789", email: "kdy6607@nate.com", note: "단상자 · 루비랩 / 그레인온 섭외 업체" },
+          { name: "BM system", contact: "정일옥 대표", phone: "010-5415-1131", email: "ilog8848@naver.com", note: "단상자" },
+          { name: "에이원팩", contact: "서은주 실장", phone: "010-3212-8851", email: "aone6726@naver.com", note: "단상자 제작" },
+          { name: "마노 커뮤니티", contact: "고문수 실장", phone: "02-2271-0108", email: "mano@i-mano.com", note: "단상자 제작" },
+          { name: "일우기획", contact: "한광탁 이사", phone: "010-6363-9431", email: "ilwoopp@daum.net", note: "각종 라벨 제작 및 부착" },
+          { name: "디자인펜슬", phone: "043-272-5090", email: "pen5090@dpen.co.kr", note: "배너 · 라벨 · 카달로그 제작 / 청주" },
+          { name: "채움피플", phone: "043-264-9977", email: "cheumad@naver.com", note: "카달로그 제작" },
+          { name: "행운특수인쇄", phone: "010-5468-3600", email: "hw8506@hanmail.net", note: "라벨 제작 · 청주 / 친절, 급할 때 빨리해줌" },
+          { name: "명성인쇄광고", phone: "043-224-2066", email: "renown2066@hanmail.net", note: "배너 · 라벨 제작 / 청주" },
+          { name: "무궁화엘엔비", phone: "041-576-1081", email: "mookoong@mksticker.com", note: "라벨 제작" },
+        ]
+      },
+    ]
+  },
+
+  etc: {
+    title: "기타",
+    subtitle: "제조사 · OEM/ODM · 발주 · 품질/인증 · 사업/수출 · 인사",
+    icon: "🗂️",
+    color: "#7c3aed",
+    groups: [
+      {
+        groupName: "제조사 · 충포장 업체",
+        items: [
+          { name: "㈜노디너리 (Nordinary)", contact: "김민지 팀장(영업) 010-2538-6906 / 백문기 대표 010-5317-8222", phone: "010-2538-6906", email: "hook@nordinary.co.kr", note: "이재훈 과장(생산품질) 010-4804-7829 giant@nordinary.co.kr ｜ 이승연 연구원 010-7458-3039 d@nordinary.co.kr ｜ 김수민 주임(품질) 010-3686-8784 soul@nordinary.co.kr" },
+          { name: "㈜비엔코스 (BNCos)", contact: "심홍보 부사장 / 김한권 부장(영업) / 한성환 과장(품질) 외", phone: "010-4285-2007", email: "umgibal@bncos.com", note: "김한권 010-8844-1851 hkkim@bncos.com ｜ 한성환 010-4404-5770 shhan@bncos.com ｜ 김채린 010-9307-0363 crkim@bncos.com ｜ 최완규 부장(구매) 010-3467-6238 ｜ 박은정 과장(영업) 010-9206-4276 ｜ 김진식 부장(연구원) 010-7997-1736" },
+          { name: "㈜메가코스 (MegaCos)", contact: "김성연 팀장(영업) / 김영호 대표 / 심영보 대리", phone: "010-3856-9266", email: "sykim1807@megacoskorea.com", note: "김영호 대표 010-8950-3441 yhkim1609@megacoskorea.com ｜ 심영보 대리 010-3192-1944 ybshim2502@megacoskorea.com" },
+          { name: "씨유스킨 (Cuskin)", contact: "이주형 과장(경영지원) / 임봉균 소장(연구소)", phone: "010-9296-8833", email: "ksm@cuskin.co.kr", note: "임봉균 소장 010-4414-7208 bkyim@cuskin.co.kr" },
+          { name: "㈜한국기능성화장품연구센터 (CCC)", contact: "권혁상 과장(생산관리)", phone: "010-3561-4689", email: "khs_pm@ccc.re.kr", note: "원호석(자재) 010-4075-8164 ｜ 원종현(생산) 010-9391-0045 ｜ 유솔민(품질) 010-2002-1902 ｜ 신윤호(생산) 010-8621-7442" },
+          { name: "㈜바이온셀 (Bioncell)", contact: "이장순 팀장(연구소) / 이인준 팀장", phone: "010-8917-9173", email: "jsbestwin@bioncell.com", note: "이인준 010-5034-0319 jjun0319@hanmail.net" },
+          { name: "장미코스텍", contact: "오은영 실장 / 곽인철 대표", phone: "010-6406-2198", email: "queen52y@nate.com", note: "토너패드 충포장 / 곽인철 대표 010-4118-2015" },
+          { name: "아우라", contact: "배주현 과장 / 배수환 대표", phone: "010-8753-6848", email: "fck085@naver.com", note: "충포장 / 배수환 대표 010-2414-5876 shbae0318@naver.com" },
+          { name: "바디야씨앤디랩", contact: "이혁 대표", phone: "010-3664-8419", email: "bodyya@naver.com" },
+          { name: "㈜피앤씨랩스 (PNCLabs)", contact: "이주행 이사", phone: "010-5586-6859", email: "juhaeng.lee@pnclabs.co.kr", note: "마스크팩 및 파우치 충포장" },
+        ]
+      },
+      {
+        groupName: "발주 · OEM / ODM 업체",
+        items: [
+          { name: "㈜디앤비랩", contact: "이청희 대표", phone: "010-6252-8908", email: "bluehe2@hanmail.net", note: "중국수출" },
+          { name: "㈜트리플에이", contact: "양한규 실장", phone: "010-2674-7731", email: "id@tripleacos.co.kr" },
+          { name: "㈜그레인온", contact: "이동훈 부장", phone: "010-9147-9117", email: "hooni016@grainon.com", note: "기존 뉴다바이오 → 그레인온 변경 ｜ 김종성 팀장 kjspp12@gmail.com ｜ 이하영 대리 grain0612@grainon.com" },
+          { name: "㈜코팜", contact: "심홍보 대표", phone: "010-4285-2007", email: "umgibal@naver.com" },
+          { name: "㈜보아스테크", contact: "최영준 대표", phone: "010-4034-5656" },
+          { name: "클린뷰티랩 / 비요렛 / 자이언츠오더", contact: "한연희 대표 / 곽미혜 차장 / 신한범 본부장", phone: "010-3046-6261", email: "1ican@sygroup.kr", note: "곽미혜 010-8986-5690 kmh425@sygroup.kr ｜ 신한범 010-9426-0389 xfashion@sygroup.kr" },
+          { name: "씨엔에스월드와이드", contact: "배창민 대표", phone: "010-4450-4888", email: "solomon@csnww.net" },
+          { name: "이아소에스테틱", contact: "한연희 대표", phone: "010-8600-6299", email: "pibuzzang@naver.com" },
+          { name: "마린바이오리소스", contact: "신미경 소장 / 윤두일 연구원", phone: "010-9355-6274", email: "marinbio@naver.com", note: "윤두일 010-6372-1838 wnddhksdk@naver.com" },
+          { name: "㈜올인크루", contact: "강재창 대표 / 김서영 이사", phone: "010-8793-7358", note: "르무어 / 김서영 010-9405-7904 sy@allincrew.co.kr" },
+          { name: "제이투케이바이오 (J2KBio)", contact: "김연식 이사 010-8816-0080 / 한지연 대리 / 김민호 과장", phone: "010-8816-0080", email: "j2kbio@j2kbio.com", note: "관리: 한지연 010-2949-2779 jyhan@j2kbio.com ｜ 물류: 김민호 010-9214-8783 ｜ 발주/마감: j2kbio@j2kbio.com ｜ 제품 자료: sales@j2kbio.com" },
+        ]
+      },
+      {
+        groupName: "품질 · 인증 · 관계기관",
+        items: [
+          { name: "의약품안전나라", url: "https://nedrug.mfds.go.kr/CCAAC02F010/CCZZZ01F010", desc: "기능성보고 · 책임판매업자 변경 등", note: "ID: trunex" },
+          { name: "대한화장품협회", url: "https://kcia.or.kr/report2/main/?showIntro=1", desc: "생산실적보고 · 원료목록보고", note: "ID: trunex" },
+          { name: "식약처 (MFDS)", url: "https://www.mfds.go.kr/index.do", desc: "식품의약품안전처" },
+          { name: "코리안넷 (GS1)", url: "http://gs1.koreannet.or.kr/login/login.do", desc: "바코드 발급 및 관리", note: "trunex2022" },
+          { name: "유통물류진흥원 (코리안넷)", url: "http://www.koreannet.or.kr/home/index.gs1", desc: "바코드 생성" },
+          { name: "한국통합민원센터", url: "https://allminwon.info/main/list.php", desc: "베트남 대사관 인증", phone: "070-7705-8630", email: "vietnam@allminwon.com" },
+          { name: "서트클린 (CertClean)", url: "https://certclean.com/portal/a908c661-0292-456a-b4fb-00faa567dd96/assessments", desc: "인증", note: "소우석 팀장 진행 / woody@trunex.co.kr" },
+          { name: "서티코스 (CertiCos)", url: "https://www.certicos.pro/register/success", desc: "CPNP 인증" },
+          { name: "씨디알아이 (CDRI)", contact: "구미선 컨설턴트 / 조우리", phone: "010-3452-5959", email: "serena@cdri.pro", note: "CPNP 인증 ｜ 조우리 010-3011-9863 aeri@cdri.pro" },
+          { name: "yjn (CPNP)", url: "https://cpnp.kr/", desc: "CPNP 인증" },
+          { name: "충북화장품산업협회", url: "http://www.caci.kr/" },
+          { name: "바이오션", url: "https://biotion.or.kr/portal/" },
+          { name: "생산자책임재활용제도 (EPR)", url: "https://www.iepr.or.kr/main/main.do" },
+        ]
+      },
+      {
+        groupName: "임상 · 시험",
+        items: [
+          { name: "㈜더마코스메틱", contact: "김진화 소장", phone: "010-8561-4646", email: "lastbeloved@daum.net", note: "메타바이옴 토너/토너패드/에센스토너, 시카토너, 하이드라토너" },
+          { name: "HLK (에이치엘케이)", contact: "김형묵 센터장 / 김홍비 팀장", email: "hm_kim@hlkctc.com", note: "김홍비 010-7251-0527 hb_kim@hlkctc.com" },
+          { name: "세명대학교 (GCC)", contact: "정은주 부센터장", email: "gcc@semyung.ac.kr", note: "메타바이옴 바운스 크림" },
+        ]
+      },
+      {
+        groupName: "지식재산권 · 특허 · 상표",
+        items: [
+          { name: "특허법인 케이투비", contact: "변창규 변리사", phone: "010-3452-5959", email: "korpatent@naver.com", note: "사무실 043-214-7101" },
+          { name: "나인바이오팜㈜", contact: "임지헌 상무 / 이재현 과장", phone: "010-7353-7716", email: "jiheon.rhim@ninebiopharm.com", note: "퓨리피아 상표권 이전 업체 ｜ 이재현 jh_lee@ninebiopharm.com" },
+          { name: "상표원", phone: "02-786-9789", email: "nohtm@hanmail.net", note: "지식재산권 출원 및 등록 대행 (상표 위주)" },
+          { name: "정진특허", phone: "02-6677-7639", email: "jungjin@jjpat.com", note: "지식재산권 출원 및 등록 대행 (특허 위주)" },
+        ]
+      },
+      {
+        groupName: "수출 · 사업지원",
+        items: [
+          { name: "무역협회 (KITA)", url: "https://www.kita.net/", desc: "수출실적 / 무역업고유번호: 10321706" },
+          { name: "수출지원기반활용사업", url: "https://www.exportvoucher.com/portal/menupan/menu", desc: "수출바우처사업", note: "공인인증서 로그인 필요" },
+          { name: "해외규격인증획득지원센터", url: "https://www.smes.go.kr/globalcerti/main.do", desc: "CPNP 인증 획득 지원사업" },
+          { name: "구매확인서 통합정보서비스", url: "https://ulocal.utradehub.or.kr/index.jsp", desc: "구매확인서", note: "트루넥스 범용 인증서 필요 / 인증서 암호: xmfnsprtm_2022!" },
+          { name: "중소기업현황정보시스템", url: "https://sminfo.mss.go.kr/cm/sv/CSV001R0.do", desc: "중소기업현황 / trunex2022" },
+          { name: "한국산업단지공단", url: "https://www.kicox.or.kr/cluster/uat/uia/actionMain.do", desc: "클러스터 사업관리시스템" },
+          { name: "ESG 통합플랫폼", url: "https://kdoctor.kosmes.or.kr/esgplatform/main.do", desc: "ESG 플랫폼" },
+          { name: "KOTRA", url: "https://www.kotra.or.kr/index.do", desc: "대한무역투자진흥공사" },
+          { name: "KOTRA 무역투자24", desc: "KOTRA 무역투자 24", note: "URL 미등록 - 담당자 확인" },
+          { name: "소상공인24", desc: "소상공인 통합 포털", note: "URL 미등록 - 담당자 확인" },
+          { name: "판판대로", url: "https://fanfandaero.kr/portal/v2/main.do", desc: "공공구매 플랫폼" },
+          { name: "한국중소벤처기업 유통원", url: "https://econ.fanfandaero.kr/web/member/join.jsp" },
+          { name: "대·중소기업·농어업협력재단", desc: "협력재단", note: "URL 미등록 - 담당자 확인" },
+          { name: "판판면세점 대외계", desc: "판판면세점", note: "URL 미등록 - 담당자 확인" },
+          { name: "비대면 바우처", url: "https://www.k-voucher.kr/", desc: "비대면 서비스 바우처" },
+          { name: "충북 글로벌 마케팅", desc: "충북 글로벌 마케팅 사업", note: "URL 미등록 - 담당자 확인" },
+          { name: "셀프코스", url: "https://www.selfcos.com/", desc: "셀프 코스메틱 플랫폼" },
+          { name: "렛츠로컬", url: "https://local033.com/" },
+          { name: "셀러허브", url: "https://admin.sellerhub.co.kr/shop/admin_provider", desc: "셀러허브 정산", note: "월별 정산확정 1일 / 입금 25일" },
+        ]
+      },
+      {
+        groupName: "인사 · 채용 · 통신",
+        items: [
+          { name: "사람인 (Saramin)", url: "https://www.saramin.co.kr/zf_user/", desc: "채용 관리", note: "김연식 이사 2차 인증 필요" },
+          { name: "알바몬 (Albamon)", url: "https://www.albamon.com/", desc: "알바 채용" },
+          { name: "KT닷컴", desc: "KT 비즈니스", note: "URL 미등록 - 담당자 확인" },
+          { name: "G메일 (Gmail)", url: "https://mail.google.com/", desc: "법인 Gmail / trunex01292@gmail.com" },
+        ]
+      },
+    ]
+  },
+};
+
+</script>
+<script>
+  // ── 상태 ───────────────────────────────────
+  let currentCat = 'sales';
+  let currentQuery = '';
+
+  // 합계: '전체' 탭에서 사용할 통합 리스트 생성
+  function buildAllCategory(){
+    const all = {
+      title:'전체',
+      subtitle:'모든 카테고리의 항목을 한 번에 검색',
+      icon:'🗃️',
+      color:'#0f172a',
+      groups:[]
+    };
+    for(const key of ['sales','marketing','logistics','shipping','supplies','etc']){
+      const cat = DATA[key];
+      cat.groups.forEach(g=>{
+        all.groups.push({
+          groupName:`${cat.icon} ${cat.title} · ${g.groupName}`,
+          items:g.items.map(it=>({...it, __srcCat:key}))
+        });
+      });
+    }
+    DATA.all = all;
+  }
+  buildAllCategory();
+
+  // ── 카테고리 항목 수 계산
+  function countItems(catKey){
+    return DATA[catKey].groups.reduce((s,g)=>s+g.items.length,0);
+  }
+
+  // ── 탭 렌더링 ───────────────────────────────
+  function renderTabs(){
+    const order = ['sales','marketing','logistics','shipping','supplies','etc','all'];
+    const el = document.getElementById('tabs');
+    el.innerHTML = order.map(k=>{
+      const c = DATA[k];
+      return `<button class="tab-btn ${k===currentCat?'active':''}" data-cat="${k}">
+        <span class="ico">${c.icon}</span>
+        <span>${c.title}</span>
+        <span class="cnt">${countItems(k)}</span>
+      </button>`;
+    }).join('');
+    el.querySelectorAll('.tab-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        currentCat = btn.dataset.cat;
+        document.getElementById('searchInput').value='';
+        currentQuery='';
+        renderTabs();
+        renderMain();
+        window.scrollTo({top:0,behavior:'smooth'});
+      });
+    });
+  }
+
+  // ── 메인 컨텐츠 렌더링 ─────────────────────
+  function renderMain(){
+    const cat = DATA[currentCat];
+    const main = document.getElementById('main');
+    document.documentElement.style.setProperty('--accent',cat.color);
+
+    const q = currentQuery.trim().toLowerCase();
+    const matches = (it)=>{
+      if(!q) return true;
+      const hay = [it.name,it.desc,it.contact,it.phone,it.email,it.note,it.url].filter(Boolean).join(' ').toLowerCase();
+      return hay.includes(q);
+    };
+
+    let html = `
+      <div class="cat-header">
+        <div class="cat-ico" style="background:${cat.color}">${cat.icon}</div>
+        <div>
+          <h2>${cat.title}</h2>
+          <p>${cat.subtitle}</p>
+        </div>
+      </div>
+    `;
+
+    let totalShown = 0;
+    cat.groups.forEach((g,gi)=>{
+      const items = g.items.filter(matches);
+      if(items.length===0) return;
+      totalShown += items.length;
+      html += `<section class="group">
+        <h3 class="group-title">${g.groupName} <span class="gcount">${items.length}</span></h3>
+        <div class="card-grid">`;
+      items.forEach((it,ii)=>{
+        const isLink = !!it.url;
+        const badge = isLink
+          ? `<span class="card-badge">🔗 사이트</span>`
+          : `<span class="card-badge card-only">💳 명함</span>`;
+        const desc = it.desc ? `<div class="card-desc">${escapeHtml(it.desc)}</div>` : '';
+        const note = it.note ? `<div class="card-note">📝 ${escapeHtml(it.note)}</div>` : (
+          (!it.desc && it.contact) ? `<div class="card-note">👤 ${escapeHtml(it.contact)}</div>` : ''
+        );
+        if(isLink){
+          // URL 있는 경우 → a 태그로 새 창 / 우클릭 시에도 명함 가능
+          html += `<a class="card" href="${escapeAttr(it.url)}" target="_blank" rel="noopener"
+                       oncontextmenu="event.preventDefault();openModal(${gi},${ii});return false;"
+                       title="${escapeAttr(it.name)} — 클릭: 새 창 열기 / 우클릭: 명함 보기">
+            <div class="card-head">
+              <div class="card-name">${escapeHtml(it.name)}</div>
+              ${badge}
+            </div>
+            ${desc}
+            ${note}
+          </a>`;
+        }else{
+          // URL 없는 경우 → 클릭 시 명함 팝업
+          html += `<div class="card" onclick="openModal(${gi},${ii})"
+                        title="${escapeAttr(it.name)} — 클릭: 명함 보기">
+            <div class="card-head">
+              <div class="card-name">${escapeHtml(it.name)}</div>
+              ${badge}
+            </div>
+            ${desc}
+            ${note}
+          </div>`;
+        }
+      });
+      html += `</div></section>`;
+    });
+
+    if(totalShown===0){
+      html += `<div class="no-result">
+        <div class="big">🔍</div>
+        <div><strong>"${escapeHtml(currentQuery)}"</strong>에 대한 검색 결과가 없습니다.</div>
+        <div style="margin-top:6px;font-size:13px">다른 키워드로 검색하거나 카테고리를 「전체」로 바꿔보세요.</div>
+      </div>`;
+    }
+
+    main.innerHTML = html;
+  }
+
+  // ── 모달 (명함) ─────────────────────────────
+  function openModal(groupIdx,itemIdx){
+    const cat = DATA[currentCat];
+    const g = cat.groups[groupIdx];
+    const it = g.items[itemIdx];
+    const srcCatKey = it.__srcCat || currentCat;
+    const srcCat = DATA[srcCatKey] || cat;
+
+    document.documentElement.style.setProperty('--accent',srcCat.color);
+
+    document.getElementById('cardEmojiBig').textContent = srcCat.icon;
+    const body = document.getElementById('cardBody');
+
+    const rows = [];
+    if(it.contact) rows.push(['담당자',escapeHtml(it.contact)]);
+    if(it.phone)   rows.push(['연락처',`<a href="tel:${escapeAttr(it.phone.replace(/[^0-9+]/g,''))}">${escapeHtml(it.phone)}</a>`]);
+    if(it.email)   rows.push(['이메일',`<a href="mailto:${escapeAttr(it.email)}">${escapeHtml(it.email)}</a>`]);
+    if(it.url)     rows.push(['URL',`<a href="${escapeAttr(it.url)}" target="_blank" rel="noopener">${escapeHtml(it.url)}</a>`]);
+    if(it.desc && !it.contact) rows.push(['설명',escapeHtml(it.desc)]);
+
+    let rowsHtml = rows.map(([l,v])=>`<div class="card-row"><div class="label">${l}</div><div class="value">${v}</div></div>`).join('');
+    if(it.note) rowsHtml += `<div class="card-row note"><div class="label">📝 메모</div><div class="value">${escapeHtml(it.note)}</div></div>`;
+    if(!rowsHtml){
+      rowsHtml = `<div class="card-row"><div class="label">안내</div><div class="value">등록된 추가 정보가 없습니다. 사내 담당자에게 문의해주세요.</div></div>`;
+    }
+
+    const actions = [];
+    if(it.url)   actions.push(`<a class="card-btn primary" href="${escapeAttr(it.url)}" target="_blank" rel="noopener">🌐 사이트 열기</a>`);
+    if(it.phone) actions.push(`<a class="card-btn" href="tel:${escapeAttr(it.phone.replace(/[^0-9+]/g,''))}">📞 전화</a>`);
+    if(it.email) actions.push(`<a class="card-btn" href="mailto:${escapeAttr(it.email)}">✉️ 메일</a>`);
+
+    body.innerHTML = `
+      <div class="card-cat">${srcCat.icon} ${escapeHtml(srcCat.title)}</div>
+      <h3 class="card-title">${escapeHtml(it.name)}</h3>
+      <p class="card-subtitle">${escapeHtml(it.desc || g.groupName)}</p>
+      ${rowsHtml}
+      ${actions.length?`<div class="card-actions">${actions.join('')}</div>`:''}
+    `;
+
+    document.getElementById('modalBg').classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+
+  function closeModal(){
+    document.getElementById('modalBg').classList.remove('open');
+    document.body.style.overflow='';
+    // 액센트 색상 복원
+    document.documentElement.style.setProperty('--accent',DATA[currentCat].color);
+  }
+
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape') closeModal();
+  });
+
+  // ── 검색 ─────────────────────────────────
+  document.getElementById('searchInput').addEventListener('input',(e)=>{
+    currentQuery = e.target.value;
+    renderMain();
+  });
+
+  // ── 유틸 ─────────────────────────────────
+  function escapeHtml(s){
+    if(s===null||s===undefined) return '';
+    return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+  function escapeAttr(s){return escapeHtml(s)}
+
+  // ── 초기 렌더 ─────────────────────────────
+  renderTabs();
+  renderMain();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
